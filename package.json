@@ -18,6 +18,7 @@
     "@mui/icons-material": "^7.3.2",
     "@mui/material": "^7.3.2",
     "chromadb": "^3.0.14",
+    "eslint": "^9.35.0",
     "langchain": "^0.3.21",
     "material-ui": "^0.15.0",
     "next": "^15.5.2",
@@ -30,7 +31,6 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^0.2.0",
     "eslint-config-next": "15.5.2",
     "tailwindcss": "^4",
     "typescript": "^5"

@@ -10,9 +10,7 @@ import {
   List,
   ListItem,
   ListItemAvatar,
-  ListItemText,
   Grid,
-  Icon,
 } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import SmartToyIcon from '@mui/icons-material/SmartToy';
@@ -38,12 +36,7 @@ const ChatUI: React.FC = () => {
     if (data.reply) {
       setMessages((prev) => [...prev, {text: data.reply , sender: "bot"}]);
     }
-    // setTimeout(() => {
-    //   setMessages((prev) => [
-    //     ...prev,
-    //     { text: "Hello, I am Hyun bot, I am here to answer all of your questions about myself and show you what do I have to offer.", sender: "bot" },
-    //   ]);
-    // }, 600);
+
   };
 
   const handleInputKeyDown = (e: React.KeyboardEvent) => {

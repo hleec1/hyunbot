@@ -14,23 +14,25 @@ import {
 } from "@mui/material";
 import SendIcon from "@mui/icons-material/Send";
 import SmartToyIcon from '@mui/icons-material/SmartToy';
+import LanguageSelector from "./InitPop";
 
 const ChatUI: React.FC = () => {
   const [messages, setMessages] = useState<
     { text: string; sender: "user" | "bot" }[]
   >([]);
   const [input, setInput] = useState("");
+  const [language, setLanguage] = useState<string | null>(null); // To select language EN/KR/FR/ES
   const listRef = useRef<HTMLUListElement>(null);
 
   const handleSend = async() => {
-    if (!input.trim()) return;
+    if (!input.trim() || !language) return;
     setMessages((prev) => [...prev, { text: input, sender: "user" }]);
     const userMessage = input; // Store the message before clearing input
     setInput("");
     const res = await fetch("/api", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: userMessage }),
+      body: JSON.stringify({ message: userMessage, language }),
     });
     const data = await res.json();
     if (data.reply) {
@@ -47,7 +49,12 @@ const ChatUI: React.FC = () => {
     if (listRef.current) {
       listRef.current.scrollTop = listRef.current.scrollHeight;
     }
+    
   }, [messages]);
+
+  if (!language) {
+    return <LanguageSelector onSelect={setLanguage} />;
+  }
 
   return (
     <Box

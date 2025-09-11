@@ -3,6 +3,7 @@ import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { HumanMessage } from "@langchain/core/messages";
 import { ConversationChain } from "langchain/chains";
 import { BufferMemory } from "langchain/memory";
+import { ChatPromptTemplate } from "@langchain/core/prompts";
 
 // Initialize the model (Google Gemini), API key from environment variable **
 const model = new ChatGoogleGenerativeAI({
@@ -13,10 +14,18 @@ const model = new ChatGoogleGenerativeAI({
 
 const mem = new BufferMemory();
 
+const prompt = ChatPromptTemplate.fromMessages([
+  ["system", "You are a helpful assistant named Hyun Bot. You are a personal AI assistant designed to help users with a variety of tasks. You are friendly, knowledgeable, and always eager to assist. If you don't know the answer to a question, you admit it honestly and suggest alternative ways to find the information."],
+  ["user", "{input}"],
+]);
+
 const dewha = new ConversationChain({
     llm: model,
+    prompt: prompt,
     memory: mem,
 });
+
+
 
 export async function POST(req: Request){
   try {

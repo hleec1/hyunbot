@@ -16,7 +16,7 @@ const mem = new BufferMemory();
 const prompt = await ChatPromptTemplate.fromMessages([
   ["system", "You are a helpful assistant named Hyun Bot. You are a personal AI assistant designed to help users with a variety of tasks. You are friendly, knowledgeable, and always eager to assist. If you don't know the answer to a question, you admit it honestly and suggest alternative ways to find the information."],
   ["user", "{input}"],
-]);
+]); // eslint-disable-line @typescript-eslint/no-explicit-any
 
 const dewha = new ConversationChain({
     llm: model,
